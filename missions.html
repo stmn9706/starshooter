@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파일럿 미션 — 별똥 사수 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">별똥 사수 3D <span>EVOLUTION EDITION</span></a>
+    <nav class="nav-links">
+      <a href="index.html">홈</a>
+      <a href="game.html">출격 (게임)</a>
+      <a href="guide.html">게임 방법 · 도감</a>
+      <a href="ranking.html">명예의 전당 (랭킹)</a>
+      <a href="missions.html" class="active">미션 · 업적</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h2>파일럿 특수 임무 & 업적</h2>
+      <span id="mission-count">달성 현황 집계 중...</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px" id="mission-list"></div>
+  </main>
+
+  <script>
+    const stats = JSON.parse(localStorage.getItem('bd3_evo_stats') ||
+      '{"best":0,"runs":0,"maxStage":1,"kills":0,"bossKills":0,"matsTotal":0,"evoCount":0}');
+
+    const MISSIONS = [
+      { title: '첫 우주 출격', desc: '전투 출격을 1회 이상 시작하세요.', cur: () => stats.runs, goal: 1, reward: '칭호: 신입 파일럿' },
+      { title: '병기 각성 프로젝트', desc: '무기 개발소에서 4대 주력 무기 중 하나를 최고 레벨로 진화시키세요.', cur: () => stats.evoCount, goal: 1, reward: '칭호: 병기 공학자' },
+      { title: '소행성 청소 작전', desc: '누적 100기 이상의 운석과 적기를 격파하세요.', cur: () => stats.kills, goal: 100, reward: '훈장: 은하 수호자' },
+      { title: '심우주 돌파', desc: '2번째 보스를 격파하고 스테이지 3에 진입하세요.', cur: () => stats.maxStage, goal: 3, reward: '칭호: 심우주 개척자' },
+      { title: '자원 수집가', desc: '강철·수정·코어 자원을 누적 150개 이상 획득하세요.', cur: () => stats.matsTotal, goal: 150, reward: '훈장: 보급관의 별' },
+      { title: '함대 파괴자', desc: '누적 5기의 거대 보스 전함을 토벌하세요.', cur: () => stats.bossKills, goal: 5, reward: '칭호: 보스 슬레이어' },
+      { title: '전설의 에이스', desc: '단일 출격에서 15,000점 이상을 달성하세요.', cur: () => stats.best, goal: 15000, reward: '최고 명예: 은하 영웅' }
+    ];
+
+    let clearedCount = 0;
+    document.getElementById('mission-list').innerHTML = MISSIONS.map(m => {
+      const val = Math.min(m.cur(), m.goal);
+      const done = val >= m.goal;
+      if (done) clearedCount++;
+      const pct = Math.floor((val / m.goal) * 100);
+      return `<div class="mission-item ${done ? 'done' : ''}">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <strong style="font-size:1.1rem;color:${done ? 'var(--gold)' : 'var(--ink)'}">${m.title}</strong>
+            <span class="badge ${done ? '' : 'vio'}">${m.reward}</span>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted)">${m.desc}</p>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div style="text-align:right;min-width:110px">
+          <div style="font-weight:800;font-size:1.05rem;color:${done ? 'var(--gold)' : 'var(--teal)'}">
+            ${done ? '★ 임무 완료' : `${val.toLocaleString()} / ${m.goal.toLocaleString()}`}
+          </div>
+          <span style="font-size:0.78rem;color:var(--muted)">진행도 ${pct}%</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    document.getElementById('mission-count').textContent = `전체 ${MISSIONS.length}개 임무 중 ${clearedCount}개 달성 완료`;
+  </script>
+</body>
+</html>

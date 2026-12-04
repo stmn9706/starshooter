@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>별똥 사수 3D — 공식 게임 포털</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">별똥 사수 3D <span>EVOLUTION EDITION</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">홈</a>
+      <a href="game.html">출격 (게임)</a>
+      <a href="guide.html">게임 방법 · 도감</a>
+      <a href="ranking.html">명예의 전당 (랭킹)</a>
+      <a href="missions.html">미션 · 업적</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>별똥 사수 3D</h1>
+      <p>
+        4종의 주무기 중 <b>단 하나를 풀강화(진화)</b>시켜 고유 병기로 각성하세요!<br>
+        필살기 게이지를 모아 <b>투시 관통 레이저(Q)</b>와 <b>초열 화염 방사(E)</b>로 심우주 함대를 돌파합니다.
+      </p>
+      <div style="margin-bottom: 20px; font-size: 0.95rem; color: var(--gold);" id="home-summary">
+        파일럿 데이터 로딩 중...
+      </div>
+      <a href="game.html" class="btn-primary">🚀 지금 바로 출격하기</a>
+    </section>
+
+    <section class="menu-grid">
+      <a href="game.html" class="menu-card">
+        <span class="tag">PLAY NOW</span>
+        <h3>1. 전투 출격</h3>
+        <p>3D 콕핏 시점 슈팅 본편으로 즉시 진입합니다. 자원을 모아 무기를 진화시키세요.</p>
+      </a>
+
+      <a href="guide.html" class="menu-card">
+        <span class="tag">HOW TO PLAY</span>
+        <h3>2. 게임 방법 & 도감</h3>
+        <p>키보드·모바일 조작법, 4대 무기 진화 트리, 필살기 및 보스 패턴 공략을 확인합니다.</p>
+      </a>
+
+      <a href="ranking.html" class="menu-card">
+        <span class="tag">LEADERBOARD</span>
+        <h3>3. 명예의 전당 랭킹</h3>
+        <p>역대 최고 점수와 파일럿 순위, 도달 스테이지 기록을 한눈에 비교합니다.</p>
+      </a>
+
+      <a href="missions.html" class="menu-card">
+        <span class="tag">MISSIONS</span>
+        <h3>4. 파일럿 미션</h3>
+        <p>출격 횟수, 보스 토벌, 무기 진화 달성 등 특수 임무 진행도와 업적을 확인합니다.</p>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const stats = JSON.parse(localStorage.getItem('bd3_evo_stats') || '{"best":0,"runs":0,"maxStage":1}');
+    document.getElementById('home-summary').innerHTML =
+      `최고 기록: <b>${stats.best.toLocaleString()} PTS</b> · 최고 도달: <b>STAGE ${stats.maxStage}</b> · 총 출격: <b>${stats.runs}회</b>`;
+  </script>
+</body>
+</html>

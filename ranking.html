@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>명예의 전당 랭킹 — 별똥 사수 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">별똥 사수 3D <span>EVOLUTION EDITION</span></a>
+    <nav class="nav-links">
+      <a href="index.html">홈</a>
+      <a href="game.html">출격 (게임)</a>
+      <a href="guide.html">게임 방법 · 도감</a>
+      <a href="ranking.html" class="active">명예의 전당 (랭킹)</a>
+      <a href="missions.html">미션 · 업적</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h2>은하 방위군 명예의 전당 (TOP 10)</h2>
+      <span>플레이 기록은 브라우저에 자동 저장되어 실시간으로 순위에 반영됩니다</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="text-align:center">
+        <span style="color:var(--muted);font-size:0.85rem">내 역대 최고 점수</span>
+        <strong id="my-best" style="font-size:2rem;color:var(--gold)">0</strong>
+      </div>
+      <div class="card" style="text-align:center">
+        <span style="color:var(--muted);font-size:0.85rem">내 최고 도달 스테이지</span>
+        <strong id="my-stage" style="font-size:2rem;color:var(--teal)">STAGE 1</strong>
+      </div>
+      <div class="card" style="text-align:center">
+        <span style="color:var(--muted);font-size:0.85rem">누적 격파 (운석·적기)</span>
+        <strong id="my-kills" style="font-size:2rem;color:var(--coral)">0기</strong>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:80px">순위</th>
+          <th>파일럿 호출부호</th>
+          <th>주력 진화 병기</th>
+          <th>도달 스테이지</th>
+          <th>최종 점수</th>
+          <th>기록 일시</th>
+        </tr>
+      </thead>
+      <tbody id="rank-body"></tbody>
+    </table>
+
+    <div style="margin-top:20px;text-align:right">
+      <button class="btn g" id="reset-rank" style="font-size:0.85rem;padding:8px 14px">내 로컬 기록 초기화</button>
+    </div>
+  </main>
+
+  <script>
+    const defaultBoard = [
+      { name: 'CMD_NOVA (에이스)', weapon: '플라즈마 캐논', stage: 6, score: 24500, date: '은하력 2026.11' },
+      { name: 'STAR_HAWK', weapon: '투시 펄스 레이저', stage: 5, score: 18200, date: '은하력 2026.11' },
+      { name: 'ORION_7', weapon: '2분열 집속탄', stage: 4, score: 12400, date: '은하력 2026.12' },
+      { name: 'VEGA_PILOT', weapon: '흡혈 산탄포', stage: 3, score: 7800, date: '은하력 2026.12' },
+      { name: 'ROOKIE_01', weapon: '기본 주포', stage: 2, score: 3100, date: '은하력 2026.12' }
+    ];
+
+    function renderRanking() {
+      const stats = JSON.parse(localStorage.getItem('bd3_evo_stats') || '{"best":0,"maxStage":1,"kills":0}');
+      const history = JSON.parse(localStorage.getItem('bd3_rank_history') || '[]');
+
+      document.getElementById('my-best').textContent = stats.best.toLocaleString() + ' PTS';
+      document.getElementById('my-stage').textContent = 'STAGE ' + stats.maxStage;
+      document.getElementById('my-kills').textContent = stats.kills + '기';
+
+      const merged = [...defaultBoard, ...history]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+      document.getElementById('rank-body').innerHTML = merged.map((r, idx) => {
+        const cls = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
+        const isMe = r.isUser ? ' style="background:rgba(70,224,208,0.08)"' : '';
+        return `<tr${isMe}>
+          <td class="${cls}">#${idx + 1}</td>
+          <td><b>${r.name}</b> ${r.isUser ? '<span class="badge">ME</span>' : ''}</td>
+          <td>${r.weapon}</td>
+          <td>STAGE ${r.stage}</td>
+          <td class="${cls}">${r.score.toLocaleString()} PTS</td>
+          <td style="color:var(--muted);font-size:0.84rem">${r.date}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('reset-rank').onclick = () => {
+      if (confirm('저장된 로컬 전투 통계와 랭킹 기록을 초기화할까요?')) {
+        localStorage.removeItem('bd3_evo_stats');
+        localStorage.removeItem('bd3_rank_history');
+        renderRanking();
+      }
+    };
+
+    renderRanking();
+  </script>
+</body>
+</html>
